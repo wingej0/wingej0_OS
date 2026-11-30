@@ -4,7 +4,7 @@
     onlyoffice-desktopeditors
     libreoffice
     evince
-    anytype
+    # anytype
     (callPackage ../pkgs/bibisco.nix { })
     folio
     pdfarranger
