@@ -16,5 +16,6 @@
     ripgrep
     dust
     rclone
+    popsicle
   ];
 }

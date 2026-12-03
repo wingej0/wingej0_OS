@@ -2,6 +2,10 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    # TEMP: Mailspring pinned here; its window renderer crashes (SIGTRAP) on
+    # electron 44.11.5 (nixpkgs e713fda). Remove once a newer electron fixes it.
+    nixpkgs-mailspring.url = "github:nixos/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
+
     # Home Manager
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -43,7 +47,7 @@
             inherit inputs;
             username = "wingej0";
             hostname = "darter-pro";
-            desktop = "cosmic";
+            desktop = "gnome";
           };
           modules = [
             ./hosts
