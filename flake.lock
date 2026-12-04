@@ -86,16 +86,34 @@
         ]
       },
       "locked": {
-        "lastModified": 1796066311,
-        "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nixos-hardware": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1796139414,
+        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
+        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixos-hardware",
         "type": "github"
       }
     },
@@ -133,11 +151,24 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "lastModified": 1789546076,
+        "narHash": "sha256-vWkSk5bbfTqdtMoSgD9FshACO8JCvXTFi+3cqEp0mH0=",
+        "rev": "b1b875982b17dabde9b4a37f3e229e74913e6db3",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1074753.b1b875982b17/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -153,9 +184,11 @@
         "cosmic-manager": "cosmic-manager",
         "flexoki": "flexoki",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs_2",
+        "nixos-hardware": "nixos-hardware",
+        "nixpkgs": "nixpkgs_3",
         "nixpkgs-mailspring": "nixpkgs-mailspring",
-        "sidra": "sidra"
+        "sidra": "sidra",
+        "t2-firmware": "t2-firmware"
       }
     },
     "sidra": {
@@ -165,17 +198,33 @@
         ]
       },
       "locked": {
-        "lastModified": 1796116914,
-        "narHash": "sha256-84Wuxbq7rUUc81GAaukA4y41N7PgkvTBDBQHiyp7PkE=",
+        "lastModified": 1796232190,
+        "narHash": "sha256-nZwY7JGhs+uxnP6YtYo18pkQWedhHZdrloKAebjUr6Y=",
         "owner": "wimpysworld",
         "repo": "sidra",
-        "rev": "416d587e52d19b897ff3594e3d6fc5cd6302eeea",
+        "rev": "9f56d7479b3641219a3becca68e0440be66f93f9",
         "type": "github"
       },
       "original": {
         "owner": "wimpysworld",
         "repo": "sidra",
         "type": "github"
+      }
+    },
+    "t2-firmware": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796335676,
+        "narHash": "sha256-WERqLqS64MQAjVmc31JG70Z2K/3YupA4alIQlJFRnfM=",
+        "ref": "refs/heads/master",
+        "rev": "10af9a51aef15fa7d44a10276acab3904617f5cf",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://github.com/wingej0/t2-firmware"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/wingej0/t2-firmware"
       }
     }
   },

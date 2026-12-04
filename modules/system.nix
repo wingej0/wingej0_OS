@@ -1,11 +1,8 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  # Kernel
-  boot.kernelPackages = pkgs.linuxPackages_zen;
+  boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
 
   # TEMPORARY: nixpkgs 6bd75267 makes aggregateModules cat a .ko.cer for every
   # external module, but system76, system76-io and evdi install their .ko by
@@ -29,9 +26,6 @@
     })
   ];
 
-  # Set default sleep state to deep sleep
-  boot.kernelParams = [ "mem_sleep_default=deep" ];
-
   # Enable networking
   networking.networkmanager.enable = true;
 
@@ -49,7 +43,7 @@
   };
 
   # Keep the last 10 versions in the boot menu
-  boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.configurationLimit = lib.mkDefault 10;
 
   programs.nh = {
     enable = true;
@@ -61,6 +55,16 @@
   };
 
   nix.settings.auto-optimise-store = true;
+
+  # t2linux binary cache: prebuilt Apple T2 kernel for the MacBook Air.
+  # Set system-wide so whichever machine builds the Air's config (usually the
+  # Darter Pro) downloads the kernel instead of compiling it.
+  nix.settings = {
+    extra-substituters = [ "https://cache.soopy.moe" ];
+    extra-trusted-public-keys = [
+      "cache.soopy.moe-1:0RZVsQeR+GOh0VQI9rvnHz55nVXkFardDqfm4+afjPo="
+    ];
+  };
 
   # Set your time zone.
   time.timeZone = "America/Denver";
@@ -93,6 +97,11 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
+    # Announce this machine as <hostname>.local (e.g. macbook-air.local)
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
+    };
   };
 
   # Enable sound with pipewire.

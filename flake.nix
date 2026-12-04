@@ -30,6 +30,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Hardware profiles (Apple T2 kernel + drivers for the MacBook Air)
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
+    # Private repo holding Apple's Wi-Fi/Bluetooth firmware for the MacBook Air.
+    # See install-macbook-air.md, step 4.2.
+    t2-firmware = {
+      url = "git+https://github.com/wingej0/t2-firmware";
+      flake = false;
+    };
+
     # Flexoki GTK Theme
     flexoki = {
       url = "github:kepano/flexoki";
@@ -39,19 +49,35 @@
 
   outputs =
     { nixpkgs, ... }@inputs:
+    let
+      mkHost =
+        {
+          hostname,
+          desktop,
+          username ? "wingej0",
+        }:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit
+              inputs
+              username
+              hostname
+              desktop
+              ;
+          };
+          modules = [ ./hosts/${hostname} ];
+        };
+    in
     {
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
       nixosConfigurations = {
-        darter-pro = nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            username = "wingej0";
-            hostname = "darter-pro";
-            desktop = "gnome";
-          };
-          modules = [
-            ./hosts
-          ];
+        darter-pro = mkHost {
+          hostname = "darter-pro";
+          desktop = "gnome";
+        };
+        macbook-air = mkHost {
+          hostname = "macbook-air";
+          desktop = "gnome";
         };
       };
     };
