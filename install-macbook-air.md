@@ -153,10 +153,12 @@ gh auth login
 
 From then on, update the Air **from the Darter Pro** (the Air never builds):
 ```sh
-cd ~/.dotfiles
-nixos-rebuild switch --flake .#macbook-air --target-host wingej0@macbook-air.local \
-  --sudo --ask-sudo-password
+deploy-air            # or: deploy-air <air-ip>
 ```
+`deploy-air` (defined in `home/system/zsh.nix`) builds the Air's system on the
+Darter Pro, keeps it as the profile `~/.local/state/nix/profiles/macbook-air` so
+garbage collection on the Darter Pro never deletes the T2 kernel, then runs
+`nixos-rebuild switch --target-host` against the Air.
 
 ### Checks
 

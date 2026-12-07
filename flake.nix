@@ -6,6 +6,11 @@
     # electron 44.11.5 (nixpkgs e713fda). Remove once a newer electron fixes it.
     nixpkgs-mailspring.url = "github:nixos/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
 
+    # TEMP: Discord pinned to the last nixpkgs where it started (1.0.168).
+    # 1.0.171 (nixpkgs c555305) crashes with "Cannot find module
+    # 'discord_desktop_core'" even though its wrapper stages the modules.
+    nixpkgs-discord.url = "github:nixos/nixpkgs/e713fda5ec9fad59317d86214b1ee646a11896ea";
+
     # Home Manager
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -73,7 +78,7 @@
       nixosConfigurations = {
         darter-pro = mkHost {
           hostname = "darter-pro";
-          desktop = "gnome";
+          desktop = "qtile";
         };
         macbook-air = mkHost {
           hostname = "macbook-air";
