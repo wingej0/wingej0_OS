@@ -36,6 +36,9 @@
         "clipboard-indicator@tudmotu.com"
         "dash-to-dock@micxgx.gmail.com"
         "tiling-assistant@leleat-on-github"
+        # Loads the Stylix shell theme. Listed here so rebuilding doesn't
+        # switch it off until the next login.
+        "user-theme@gnome-shell-extensions.gcampax.github.com"
       ];
     };
 

@@ -89,8 +89,8 @@ in
 {
   # Dark mode for libadwaita, GTK4 and Electron apps, which ask the portal
   # for this instead of using the GTK theme (same as home/desktops/gnome)
+  # (color-scheme comes from Stylix, modules/theme.nix)
   dconf.settings."org/gnome/desktop/interface" = {
-    color-scheme = "prefer-dark";
     accent-color = "teal";
   };
 

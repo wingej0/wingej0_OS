@@ -2,10 +2,8 @@
 {
   dconf.settings = {
     "org/gnome/desktop/interface" = {
-      # Match the dark Flexoki GTK theme in libadwaita apps
-      color-scheme = "prefer-dark";
-      # Closest built-in accent to Flexoki cyan (#3AA99F)
-      accent-color = "teal";
+      # color-scheme and the exact accent color come from Stylix
+      # (modules/theme.nix)
       show-battery-percentage = true;
       enable-hot-corners = false;
       clock-format = "12h";

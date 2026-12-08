@@ -9,6 +9,7 @@
     ../../modules/communication.nix
     ../../modules/development.nix
     ../../modules/fonts.nix
+    ../../modules/theme.nix
     ../../modules/games.nix
     ../../modules/media.nix
     ../../modules/office.nix

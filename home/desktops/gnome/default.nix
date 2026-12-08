@@ -7,7 +7,7 @@
     ./shell.nix
   ];
 
-  # The theme, icons, font and cursor are written to dconf by the gtk module in
-  # home/system/gtk.nix, so they aren't repeated here.
+  # The theme, icons, font, cursor and colors are written to dconf by Stylix
+  # (modules/theme.nix), so they aren't repeated here.
   dconf.enable = true;
 }

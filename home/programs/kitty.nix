@@ -3,10 +3,7 @@
   programs.kitty = {
     enable = true;
 
-    font = {
-      name = "FiraCode Nerd Font";
-      size = 10;
-    };
+    # Font, size, colors and opacity come from Stylix (modules/theme.nix)
 
     # Adds kitty's shell integration to .zshrc
     shellIntegration.enableZshIntegration = true;
@@ -18,7 +15,6 @@
 
       # Window
       window_padding_width = 10;
-      background_opacity = "0.8";
       hide_window_decorations = "titlebar-only";
       draw_minimal_borders = true;
       window_border_width = 0;
@@ -37,29 +33,6 @@
       # Tabs
       tab_bar_style = "powerline";
       tab_bar_align = "left";
-
-      # Flexoki - stephango.com/flexoki
-      background = "#100F0F";
-      foreground = "#CECDC3";
-      cursor = "#CECDC3";
-
-      color0 = "#100F0F";
-      color1 = "#AF3029";
-      color2 = "#66800B";
-      color3 = "#AD8301";
-      color4 = "#205EA6";
-      color5 = "#A02F6F";
-      color6 = "#24837B";
-      color7 = "#878580";
-
-      color8 = "#6F6E69";
-      color9 = "#D14D41";
-      color10 = "#879A39";
-      color11 = "#D0A215";
-      color12 = "#4385BE";
-      color13 = "#CE5D97";
-      color14 = "#3AA99F";
-      color15 = "#CECDC3";
     };
 
     keybindings = {

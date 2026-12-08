@@ -45,10 +45,11 @@
       flake = false;
     };
 
-    # Flexoki GTK Theme
-    flexoki = {
-      url = "github:kepano/flexoki";
-      flake = false;
+    # System-wide theming (colors, fonts, cursor) from one base16 scheme.
+    # See modules/theme.nix.
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
