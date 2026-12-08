@@ -18,6 +18,19 @@ in
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # Electron apps (Mailspring) read the accent from the portal, and GNOME's
+  # backend only reports its named presets. Ask the accent portal first for
+  # settings (exact theme accent), then gnome for everything else. The rest is
+  # GNOME's stock gnome-portals.conf (from gnome-session), which this replaces.
+  xdg.portal = {
+    extraPortals = [ (pkgs.callPackage ./accent-portal.nix { inherit (config.theme) accent; }) ];
+    config.gnome = {
+      default = [ "gnome" "gtk" ];
+      "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" "gnome-keyring" ];
+      "org.freedesktop.impl.portal.Settings" = [ "accent" "gnome" ];
+    };
+  };
+
   # Keep the core GNOME apps, but skip the intro tour and help docs
   environment.gnome.excludePackages = with pkgs; [
     gnome-tour

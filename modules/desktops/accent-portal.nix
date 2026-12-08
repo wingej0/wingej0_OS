@@ -1,7 +1,8 @@
 # A one-setting portal backend: answers org.freedesktop.appearance
 # accent-color with the given color, so Electron apps like Mailspring get the
-# exact Flexoki cyan. Listed ahead of the gnome portal in qtile.nix; every
-# other setting (dark mode included) falls through to gnome.
+# exact theme accent (GNOME's own portal only knows its named presets).
+# Listed ahead of the gnome portal in qtile.nix and gnome.nix; every other
+# setting (dark mode included) falls through to gnome.
 { lib, runCommand, makeWrapper, python3, glib, accent }:
 let
   hex = lib.removePrefix "#" accent;
@@ -78,8 +79,8 @@ let
     GLib.MainLoop().run()
   '';
 in
-runCommand "qtile-accent-portal" { nativeBuildInputs = [ makeWrapper ]; } ''
-  makeWrapper ${python}/bin/python3 $out/libexec/qtile-accent-portal \
+runCommand "accent-portal" { nativeBuildInputs = [ makeWrapper ]; } ''
+  makeWrapper ${python}/bin/python3 $out/libexec/accent-portal \
     --add-flags ${script} \
     --prefix GI_TYPELIB_PATH : ${glib.out}/lib/girepository-1.0
 
@@ -92,6 +93,6 @@ runCommand "qtile-accent-portal" { nativeBuildInputs = [ makeWrapper ]; } ''
   cat > $out/share/dbus-1/services/${busName}.service <<EOF
   [D-BUS Service]
   Name=${busName}
-  Exec=$out/libexec/qtile-accent-portal
+  Exec=$out/libexec/accent-portal
   EOF
 ''

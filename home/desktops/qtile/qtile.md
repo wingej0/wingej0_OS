@@ -121,17 +121,17 @@ than Home Manager.
   `wdisplays` (graphical monitor arranger), `brightnessctl`, `playerctl`,
   `pavucontrol`, `libnotify` (`notify-send`).
 
-### `modules/desktops/qtile-accent-portal.nix`
+### `modules/desktops/accent-portal.nix`
 
-This is a small portal backend made just for this setup. Mailspring takes its
+This is a small portal backend (shared with GNOME, see `gnome.nix`). Mailspring takes its
 theme colour from Electron's `systemPreferences.getAccentColor()`, which on
 Linux asks the portal for `org.freedesktop.appearance` → `accent-color`. The
 GNOME backend only offers GNOME's named accents (its "teal" isn't Flexoki
 cyan), so this file provides the exact colour.
 
-- It's a Nix function that takes `accent` (a hex colour). `qtile.nix` passes
-  `cyan` from `home/desktops/qtile/colors.nix`, so if you change the palette
-  the accent follows after a rebuild.
+- It's a Nix function that takes `accent` (a hex colour). `qtile.nix` and
+  `gnome.nix` pass `config.theme.accent` from `modules/theme.nix`, so if you
+  change the scheme or accent the portal follows after a rebuild.
 - `channel` converts the hex colour to the three 0–1 numbers the portal
   expects.
 - The Python script (PyGObject) claims the D-Bus name

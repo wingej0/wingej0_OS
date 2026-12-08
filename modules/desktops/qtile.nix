@@ -60,7 +60,7 @@
 
   # Portals: wlr for screen sharing and screenshots, gnome for settings, gtk
   # for everything else. Settings ask the accent portal first, which gives
-  # Electron apps (Mailspring) the exact Flexoki cyan as their accent; gnome
+  # Electron apps (Mailspring) the exact theme accent (modules/theme.nix); gnome
   # answers the rest from dconf (home/desktops/qtile/theme.nix).
   # XDG_CURRENT_DESKTOP is "qtile:wlroots", so qtile-portals.conf is used.
   xdg.portal = {
@@ -69,9 +69,7 @@
       xdg-desktop-portal-wlr
       xdg-desktop-portal-gtk
       xdg-desktop-portal-gnome
-      (callPackage ./qtile-accent-portal.nix {
-        accent = (import ../../home/desktops/qtile/colors.nix).cyan;
-      })
+      (callPackage ./accent-portal.nix { inherit (config.theme) accent; })
     ];
     config.qtile = {
       default = [ "gtk" ];
