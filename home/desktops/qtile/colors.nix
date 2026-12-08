@@ -1,33 +1,61 @@
-# Flexoki dark - stephango.com/flexoki
-# Same palette as config/modules/colors.py, for the Nix-generated configs.
+# Qtile's palette, derived from the Stylix scheme (modules/theme.nix). The
+# names are Flexoki's roles; with flexoki-dark the base tones come out as
+# Flexoki's own. theme.nix also writes this to ~/.config/qtile-theme/colors.json
+# for config/modules/colors.py.
+#
+# base16 has one tone per hue, so the in-between UI greys and the darker
+# accent shades are mixed here: ui2/ui3 between base02 and base03, and each
+# *_dark is the color pulled 30% toward the background.
+{
+  lib,
+  colors, # config.lib.stylix.colors
+  accent, # osConfig.theme.accent, "#rrggbb"
+}:
+let
+  c = colors.withHashtag;
+
+  rgb = hex: map (i: lib.fromHexString (builtins.substring i 2 (lib.removePrefix "#" hex))) [ 0 2 4 ];
+  toHex =
+    channels:
+    "#" + lib.concatMapStrings (n: lib.fixedWidthString 2 "0" (lib.toLower (lib.toHexString n))) channels;
+  # a -> b by t (0..1)
+  mix =
+    a: b: t:
+    toHex (lib.zipListsWith (x: y: builtins.floor (x + (y - x) * t + 0.5)) (rgb a) (rgb b));
+  dark = color: mix color c.base00 0.3;
+in
 {
   # Base tones
-  bg = "#100F0F";
-  bg2 = "#1C1B1A";
-  ui = "#282726";
-  ui2 = "#343331";
-  ui3 = "#403E3C";
-  tx3 = "#575653";
-  tx2 = "#878580";
-  tx = "#CECDC3";
+  bg = c.base00;
+  bg2 = c.base01;
+  ui = c.base02;
+  ui2 = mix c.base02 c.base03 0.25;
+  ui3 = mix c.base02 c.base03 0.5;
+  tx3 = c.base03;
+  tx2 = c.base04;
+  tx = c.base05;
 
-  # Accents (400, for dark backgrounds)
-  red = "#D14D41";
-  orange = "#DA702C";
-  yellow = "#D0A215";
-  green = "#879A39";
-  cyan = "#3AA99F";
-  blue = "#4385BE";
-  purple = "#8B7EC8";
-  magenta = "#CE5D97";
+  # The desktop accent (borders, selections, highlights)
+  accent = accent;
+  accent_dark = dark accent;
 
-  # Accents (600, darker)
-  red_dark = "#AF3029";
-  orange_dark = "#BC5215";
-  yellow_dark = "#AD8301";
-  green_dark = "#66800B";
-  cyan_dark = "#24837B";
-  blue_dark = "#205EA6";
-  purple_dark = "#5E409D";
-  magenta_dark = "#A02F6F";
+  # Hues (for dark backgrounds)
+  red = c.base08;
+  orange = c.base09;
+  yellow = c.base0A;
+  green = c.base0B;
+  cyan = c.base0C;
+  blue = c.base0D;
+  purple = c.base0E;
+  magenta = c.base0F;
+
+  # Darker shades
+  red_dark = dark c.base08;
+  orange_dark = dark c.base09;
+  yellow_dark = dark c.base0A;
+  green_dark = dark c.base0B;
+  cyan_dark = dark c.base0C;
+  blue_dark = dark c.base0D;
+  purple_dark = dark c.base0E;
+  magenta_dark = dark c.base0F;
 }

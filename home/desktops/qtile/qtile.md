@@ -198,16 +198,19 @@ The entry point for your user's Qtile config. It imports `scripts.nix` and
 
 ### `home/desktops/qtile/colors.nix`
 
-The Flexoki dark palette as a Nix attribute set. It's the same palette as
-`config/modules/colors.py`, but Nix can't read a Python file, so the colours
-exist twice. **If you change a colour, change it in both files.** The Nix copy
-is used by `theme.nix` (rofi, dunst, swaylock, wlogout) and the accent portal;
-the Python copy by the bar and window borders.
+The palette, built from the Stylix scheme (`modules/theme.nix`), so it
+follows `scheme` and the accent there. It's a function of the Stylix colours
+and the theme accent; `theme.nix` calls it and uses the result for rofi,
+dunst, swaylock and wlogout, and also writes it to
+`~/.config/qtile-theme/colors.json`, which `config/modules/colors.py` loads
+for the bar and window borders. There's nothing to keep in sync by hand.
 
-Names: `bg`, `bg2`, `ui`…`ui3` are the dark base tones from darkest to
-lightest; `tx3`, `tx2`, `tx` are text from dimmest to brightest; the eight
-accents come in a lighter "400" (`cyan`) and a darker "600" (`cyan_dark`)
-shade.
+Names: `bg`, `bg2`, `ui`…`ui3` are the base tones from darkest to lightest;
+`tx3`, `tx2`, `tx` are text from dimmest to brightest; `accent` is the desktop
+accent; the eight hues (`red`, `cyan`, …) come with a darker `*_dark` shade.
+base16 has one tone per hue, so `ui2`/`ui3` are mixed between `base02` and
+`base03`, and each `*_dark` is its colour pulled 30% toward the background.
+With `flexoki-dark` the base tones are Flexoki's own.
 
 ### `home/desktops/qtile/scripts.nix`
 
@@ -242,14 +245,14 @@ All four use `rofi -dmenu -theme menu`, the small menu theme from `theme.nix`.
 ### `home/desktops/qtile/theme.nix`
 
 All the look-and-feel config for the programs around Qtile. At the top,
-`c = import ./colors.nix`, `font = "FiraCode Nerd Font"`, and `wallpaper`
+`c` is the palette from `colors.nix`, `font = "FiraCode Nerd Font"`, and `wallpaper`
 points at `~/.cache/qtile/current_wallpaper` (a symlink to the first screen's
 wallpaper, kept updated by `wallpaper.py`).
 
 - **`rofiCommon`**: rofi styling shared by both rofi themes. Translucent dark
-  window (`bg2` with `E6` alpha, about 90% opaque) with a cyan border and
+  window (`bg2` with `E6` alpha, about 90% opaque) with an accent border and
   rounded corners, translucent input bar and buttons (`ui` at `99`, 60%),
-  selected entry in `cyan_dark`. Being a Nix string, it's simply concatenated
+  selected entry in `accent_dark`. Being a Nix string, it's simply concatenated
   in front of each theme.
 - **`dconf.settings."org/gnome/desktop/interface"`**: `color-scheme =
   "prefer-dark"` is what libadwaita/GTK4 apps and browsers read (through the
@@ -267,14 +270,14 @@ wallpaper, kept updated by `wallpaper.py`).
   lists.
 - **`services.dunst.settings`**: notifications centred under the bar
   (`origin = "top-center"`, `offset = "0x35"` clears the 30px bar), 300px wide,
-  rounded with a cyan frame, translucent background. `follow = "keyboard"`
+  rounded with an accent frame, translucent background. `follow = "keyboard"`
   shows them on the monitor you're working on. Critical notifications get a red
   frame. Left click closes one, middle click runs its action, right click
   closes all.
 - **`programs.swaylock`**: the lock screen. It uses `swaylock-effects`, a fork
   of swaylock that adds the clock. Settings: the current wallpaper scaled to
   fill, the time and date inside the ring, and the ring always visible. Ring
-  colours tell you what's happening: cyan normally and as you type, orange on
+  colours tell you what's happening: the accent normally and as you type, orange on
   backspace or Caps Lock, yellow when cleared, blue while checking the
   password, red when it's wrong. `hex` strips the `#` because swaylock wants
   bare `RRGGBB` or `RRGGBBAA`.
@@ -290,8 +293,8 @@ wallpaper, kept updated by `wallpaper.py`).
   Shutdown, **u** Suspend, **r** Reboot. Suspend and hibernate don't lock
   themselves; swayidle's `before-sleep` does that. The `sleep 1` before exit,
   shutdown and reboot gives wlogout time to close first. The `style` builds the
-  CSS: a `runCommand` uses ImageMagick to tint wlogout's white PNG icons cyan,
-  then each button gets its icon; the hovered button gets a cyan border and
+  CSS: a `runCommand` uses ImageMagick to tint wlogout's white PNG icons in the accent colour,
+  then each button gets its icon; the hovered button gets an accent border and
   label.
 - **`swappy/config`**: the screenshot editor. Saves to `~/Pictures/screenshots`
   with a timestamped name; `early_exit = false` keeps it open after saving.
@@ -334,8 +337,10 @@ must exist as top-level names here: `groups`, `keys`, `mouse`, `layouts`,
 
 ### `modules/colors.py`
 
-The Python copy of the Flexoki palette (see `colors.nix`). Imported by
-`layouts.py` and `widgets.py`.
+Loads the palette from `~/.config/qtile-theme/colors.json`, written from the
+Stylix scheme by `theme.nix` (see `colors.nix`). Flexoki dark is built in as a
+fallback for when that file is missing. Imported by `layouts.py` and
+`widgets.py`.
 
 ### `modules/groups.py`
 
@@ -358,7 +363,7 @@ Adds a hidden `ScratchPad` group with four drop-down windows that slide in at
 
 ### `modules/layouts.py`
 
-`layout_theme` is shared by all layouts: 8px gaps, 4px borders, `cyan_dark`
+`layout_theme` is shared by all layouts: 8px gaps, 4px borders, `accent_dark`
 for the focused window and the background colour for the rest. The four
 layouts, cycled with Super+Tab: **MonadTall** (one big window left, a stack
 on the right), **MonadWide** (the same, rotated), **Max** (one window at a
@@ -426,7 +431,7 @@ decoration share one pill.
 
 Helpers at the top:
 
-- `pill(colour)` returns the decoration settings; `dark` (cyan_dark), `light`
+- `pill(colour)` returns the decoration settings; `dark` (accent_dark), `light`
   (pale text colour, used with dark text on it) and `accent` (ui2) are the three
   pill styles.
 - `gap()` is space between pills; `edge(style)` is padding inside a pill's
@@ -447,7 +452,7 @@ Helpers at the top:
 4. **Layout**: the current layout's icon and name.
 5. *(spacer)*
 6. **Groups**: the group glyphs, centred. A line under a glyph shows where it's
-   displayed: bright cyan on the focused monitor, dark cyan on other monitors.
+   displayed: the accent on the focused monitor, the dark accent on other monitors.
    Grey glyphs are empty groups; red means urgent.
 7. *(spacer)*
 8. **Now playing** (MPRIS): title and artist from any media player, scrolling.
@@ -511,9 +516,9 @@ show the first screen's wallpaper on every monitor.
 
 - **Change a keybinding, a widget, a layout or a group**: edit the Python, run
   `qtile check -c config.py` in `~/.config/qtile`, then Super+Shift+r.
-- **Change colours**: edit both `colors.nix` and `config/modules/colors.py`.
-  Then rebuild (for rofi, dunst, swaylock, wlogout, the accent) and
-  Super+Shift+r (for the bar and borders).
+- **Change colours**: change `scheme` (or `accent`) in `modules/theme.nix`
+  and rebuild, then Super+Shift+r so the bar and borders reload
+  `colors.json`.
 - **Change monitor layouts**: edit `services.kanshi` in `default.nix` and
   rebuild. `wlr-randr` shows each monitor's description and modes.
 - **Add a script**: add another `writeShellApplication` in `scripts.nix`, add

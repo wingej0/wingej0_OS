@@ -1,5 +1,10 @@
-# Flexoki dark - stephango.com/flexoki
-# Same palette as home/programs/kitty.nix and the GTK theme.
+# Qtile's palette, generated from the Stylix scheme (modules/theme.nix) by
+# home/desktops/qtile/theme.nix into ~/.config/qtile-theme/colors.json, so it
+# follows `scheme` and the accent. The Flexoki dark values below are only a
+# fallback, used if that file is missing.
+import json
+import os
+
 colors = {
     # Base tones
     "bg": "#100F0F",
@@ -10,6 +15,10 @@ colors = {
     "tx3": "#575653",
     "tx2": "#878580",
     "tx": "#CECDC3",
+
+    # The desktop accent
+    "accent": "#3AA99F",
+    "accent_dark": "#24837B",
 
     # Accents (400, for dark backgrounds)
     "red": "#D14D41",
@@ -31,3 +40,14 @@ colors = {
     "purple_dark": "#5E409D",
     "magenta_dark": "#A02F6F",
 }
+
+_path = os.path.join(
+    os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")),
+    "qtile-theme",
+    "colors.json",
+)
+try:
+    with open(_path) as f:
+        colors.update(json.load(f))
+except (OSError, ValueError):
+    pass

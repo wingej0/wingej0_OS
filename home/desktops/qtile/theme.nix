@@ -1,6 +1,17 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  osConfig,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  c = import ./colors.nix;
+  # From the Stylix scheme; see colors.nix
+  c = import ./colors.nix {
+    inherit lib;
+    colors = config.lib.stylix.colors;
+    inherit (osConfig.theme) accent;
+  };
   font = "FiraCode Nerd Font";
 
   # Kept current by config/modules/wallpaper.py
@@ -15,7 +26,7 @@ let
 
     window {
       border: 3px;
-      border-color: ${c.cyan_dark};
+      border-color: ${c.accent_dark};
       border-radius: 10px;
       background-color: ${c.bg2}E6;
       transparency: "real";
@@ -31,7 +42,7 @@ let
     }
 
     prompt {
-      text-color: ${c.cyan};
+      text-color: ${c.accent};
     }
 
     entry {
@@ -59,7 +70,7 @@ let
 
     element selected.normal,
     element selected.active {
-      background-color: ${c.cyan_dark};
+      background-color: ${c.accent_dark};
     }
 
     element normal.urgent,
@@ -87,6 +98,9 @@ let
   '';
 in
 {
+  # The same palette for the Python config (config/modules/colors.py)
+  xdg.configFile."qtile-theme/colors.json".text = builtins.toJSON c;
+
   # Dark mode for libadwaita, GTK4 and Electron apps, which ask the portal
   # for this instead of using the GTK theme (same as home/desktops/gnome)
   # (color-scheme comes from Stylix, modules/theme.nix)
@@ -158,7 +172,7 @@ in
     }
 
     button selected {
-      background-color: ${c.cyan_dark};
+      background-color: ${c.accent_dark};
     }
 
     listview {
@@ -214,7 +228,7 @@ in
       progress_bar_min_width = 150;
       progress_bar_max_width = 300;
       progress_bar_corner_radius = 5;
-      highlight = c.cyan;
+      highlight = c.accent;
 
       indicate_hidden = true;
       separator_height = 2;
@@ -223,7 +237,7 @@ in
       horizontal_padding = 8;
       text_icon_padding = 8;
       frame_width = 3;
-      frame_color = c.cyan_dark;
+      frame_color = c.accent_dark;
       corner_radius = 10;
       gap_size = 0;
       sort = true;
@@ -303,14 +317,14 @@ in
       inside-ver-color = "${hex c.bg2}D9";
       inside-wrong-color = "${hex c.bg2}D9";
       inside-caps-lock-color = "${hex c.bg2}D9";
-      ring-color = hex c.cyan_dark;
+      ring-color = hex c.accent_dark;
       ring-clear-color = hex c.yellow;
       ring-ver-color = hex c.blue;
       ring-wrong-color = hex c.red;
       ring-caps-lock-color = hex c.orange;
-      key-hl-color = hex c.cyan;
+      key-hl-color = hex c.accent;
       bs-hl-color = hex c.orange;
-      caps-lock-key-hl-color = hex c.cyan;
+      caps-lock-key-hl-color = hex c.accent;
       caps-lock-bs-hl-color = hex c.orange;
       text-color = hex c.tx;
       text-clear-color = hex c.tx;
@@ -370,11 +384,11 @@ in
     ];
     style =
       let
-        # The package's white icons, tinted cyan (alpha kept)
-        icons = pkgs.runCommand "wlogout-icons-cyan" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
+        # The package's white icons, tinted with the accent (alpha kept)
+        icons = pkgs.runCommand "wlogout-icons-accent" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
           mkdir $out
           for f in ${pkgs.wlogout}/share/wlogout/icons/*.png; do
-            magick "$f" -fill "${c.cyan}" -colorize 100 "$out/$(basename "$f")"
+            magick "$f" -fill "${c.accent}" -colorize 100 "$out/$(basename "$f")"
           done
         '';
         icon = name: ''
@@ -410,8 +424,8 @@ in
         button:focus,
         button:active,
         button:hover {
-          color: ${c.cyan};
-          border-color: ${c.cyan_dark};
+          color: ${c.accent};
+          border-color: ${c.accent_dark};
           background-color: alpha(${c.ui}, 0.9);
         }
       ''

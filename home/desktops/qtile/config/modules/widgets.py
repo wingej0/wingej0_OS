@@ -20,7 +20,7 @@ widget_defaults = dict(
 extension_defaults = widget_defaults.copy()
 
 
-# Rounded pills behind groups of widgets: cyan with light text, light with
+# Rounded pills behind groups of widgets: accent with light text, light with
 # dark text, and a dark accent
 def pill(colour):
     return {
@@ -30,7 +30,7 @@ def pill(colour):
     }
 
 
-dark = pill(colors["cyan_dark"])
+dark = pill(colors["accent_dark"])
 light = pill(colors["tx"])
 accent = pill(colors["ui2"])
 
@@ -148,9 +148,9 @@ def init_widgets():
             hide_unused=False,
             highlight_method="line",
             highlight_color=["#00000000", "#00000000"],
-            this_current_screen_border=colors["cyan"],
+            this_current_screen_border=colors["accent"],
             this_screen_border=colors["tx2"],
-            other_current_screen_border=colors["cyan_dark"],
+            other_current_screen_border=colors["accent_dark"],
             other_screen_border=colors["ui3"],
             urgent_method="line",
             urgent_border=colors["red"],
