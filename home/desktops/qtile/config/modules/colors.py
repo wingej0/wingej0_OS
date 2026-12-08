@@ -14,8 +14,9 @@ colors = {
     "tx2": "#878580",
     "tx": "#CECDC3",
 
-    # The desktop accent
+    # The theme's signature colors
     "accent": "#3AA99F",
+    "accent2": "#DA702C",
 
     # Hues
     "red": "#D14D41",

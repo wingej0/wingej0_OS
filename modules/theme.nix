@@ -1,7 +1,9 @@
 # System-wide theme, via Stylix (nix-community.github.io/stylix).
 #
-# One base16 scheme colors GTK, libadwaita, Qt, kitty and the GNOME Shell on
-# both hosts. To try another theme, change `scheme` below and rebuild:
+# One base16 scheme colors GTK, libadwaita, Qt, kitty, the GNOME Shell, COSMIC
+# and Qtile on both hosts. To switch theme, set `scheme` to one of `themes`
+# below and rebuild. To add a theme, give it an entry there; the scheme names
+# are the files in:
 #   ls $(nix build --no-link --print-out-paths nixpkgs#base16-schemes)/share/themes
 {
   config,
@@ -13,23 +15,49 @@
 let
   scheme = "gruvbox-dark-medium";
 
-  # Which base16 slot is the desktop accent: GTK/libadwaita, the GNOME Shell
-  # and folder icons. Stylix uses base0D (blue) by default; base0C is Flexoki
-  # cyan (#3AA99F), the accent used everywhere else in this config (Qtile,
-  # rofi, dunst, COSMIC, the accent portal).
-  accent = "base0C";
+  # Each theme's light/dark polarity and its signature colors, as base16
+  # slots. The slots don't mean the same hue in every scheme (in Rose Pine
+  # base0A is rose and base0E gold), so they're picked per theme.
+  #   accent:  borders, selections, the GTK/libadwaita, GNOME Shell and COSMIC
+  #            accent, folder icons, Qtile's launcher and clock
+  #   accent2: secondary color, Qtile's layout and flake-age pills
+  themes = {
+    flexoki-dark = { polarity = "dark"; accent = "base0C"; accent2 = "base09"; }; # cyan, orange
+    flexoki-light = { polarity = "light"; accent = "base0C"; accent2 = "base09"; };
+    gruvbox-dark-medium = { polarity = "dark"; accent = "base0A"; accent2 = "base09"; }; # yellow, orange
+    gruvbox-light-medium = { polarity = "light"; accent = "base09"; accent2 = "base0D"; }; # orange, blue (yellow is too pale on cream)
+    catppuccin-mocha = { polarity = "dark"; accent = "base0E"; accent2 = "base09"; }; # mauve, peach
+    catppuccin-latte = { polarity = "light"; accent = "base0E"; accent2 = "base0D"; }; # mauve, blue (peach is too pale on white)
+    nord = { polarity = "dark"; accent = "base0C"; accent2 = "base0D"; }; # frost cyan, frost blue
+    rose-pine = { polarity = "dark"; accent = "base0A"; accent2 = "base0D"; }; # rose, iris
+    rose-pine-moon = { polarity = "dark"; accent = "base0A"; accent2 = "base0D"; };
+    tokyo-night-dark = { polarity = "dark"; accent = "base0E"; accent2 = "base0D"; }; # purple, cyan-blue
+    everforest = { polarity = "dark"; accent = "base0B"; accent2 = "base0A"; }; # green, yellow
+    kanagawa = { polarity = "dark"; accent = "base0D"; accent2 = "base09"; }; # crystal blue, autumn orange
+    dracula = { polarity = "dark"; accent = "base0F"; accent2 = "base0E"; }; # purple, pink
+    solarized-dark = { polarity = "dark"; accent = "base0D"; accent2 = "base0A"; }; # blue, yellow
+  };
+
+  theme = themes.${scheme};
+  inherit (theme) accent;
 in
 {
   imports = [ inputs.stylix.nixosModules.stylix ];
 
-  # The exact accent, for other modules that need to recolor something
-  # (e.g. Blur my Shell in modules/desktops/gnome.nix)
+  # The exact accent colors, for other modules that need to recolor something
+  # (Blur my Shell in modules/desktops/gnome.nix, Qtile, COSMIC, the portal)
   options.theme = {
     accent = lib.mkOption {
       type = lib.types.str;
       readOnly = true;
       default = config.lib.stylix.colors.withHashtag.${accent};
       description = "The desktop accent color, as #rrggbb.";
+    };
+    accent2 = lib.mkOption {
+      type = lib.types.str;
+      readOnly = true;
+      default = config.lib.stylix.colors.withHashtag.${theme.accent2};
+      description = "The secondary accent color, as #rrggbb.";
     };
     accentFg = lib.mkOption {
       type = lib.types.str;
@@ -47,7 +75,7 @@ in
       # and locked together, so skip the version-mismatch warning.
       enableReleaseChecks = false;
       base16Scheme = "${pkgs.base16-schemes}/share/themes/${scheme}.yaml";
-      polarity = "dark";
+      inherit (theme) polarity;
 
       # Was home.pointerCursor in home/system/gtk.nix
       cursor = {

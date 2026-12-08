@@ -9,7 +9,7 @@ let
   # From the Stylix scheme; see colors.nix
   c = import ./colors.nix {
     colors = config.lib.stylix.colors;
-    inherit (osConfig.theme) accent;
+    inherit (osConfig.theme) accent accent2;
   };
   font = "FiraCode Nerd Font";
 

@@ -207,7 +207,8 @@ for the bar and window borders. There's nothing to keep in sync by hand.
 
 Names map straight onto the scheme: `bg`, `bg2`, `ui` are `base00`–`base02`;
 `tx3`, `tx2`, `tx` are `base03`–`base05` (text from dimmest to brightest);
-`accent` is the desktop accent; `red`, `orange`, `yellow`, `green`, `cyan`,
+`accent` and `accent2` are the theme's signature colours (picked per theme in
+`modules/theme.nix`); `red`, `orange`, `yellow`, `green`, `cyan`,
 `blue`, `purple`, `magenta` are `base08`–`base0F`.
 
 ### `home/desktops/qtile/scripts.nix`
@@ -429,9 +430,11 @@ decoration share one pill.
 
 Helpers at the top:
 
-- `pill(colour)` returns the decoration settings; `dark` (`ui`, with light text), `light`
-  (pale text colour, used with dark text on it) and `accent` (the accent, with
-  dark text) are the three pill styles.
+- `pill(colour)` returns the decoration settings; the pill styles are `dark` (`ui`, light
+  text, behind the workspaces), `light` (the text colour, with dark text, for
+  status pills), `accent` (launcher and clock) and `accent2` (layout and flake
+  age), both with dark text. The accents come from the theme table in
+  `modules/theme.nix`, so every theme gets the same layout in its own colours.
 - `gap()` is space between pills; `edge(style)` is padding inside a pill's
   ends; `divider(style)` is a thin separator inside a pill.
 - `icon(glyph, style, fg, fontsize)` is a Font Awesome glyph in a `TextBox`.

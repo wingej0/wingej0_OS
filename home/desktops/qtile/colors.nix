@@ -4,6 +4,7 @@
 {
   colors, # config.lib.stylix.colors
   accent, # osConfig.theme.accent, "#rrggbb"
+  accent2, # osConfig.theme.accent2, "#rrggbb"
 }:
 let
   c = colors.withHashtag;
@@ -17,8 +18,9 @@ in
   tx2 = c.base04;
   tx = c.base05;
 
-  # The desktop accent (borders, selections, highlights)
-  inherit accent;
+  # The theme's signature colors (modules/theme.nix): accent for borders,
+  # selections, highlights; accent2 as a secondary
+  inherit accent accent2;
 
   # Hues
   red = c.base08;

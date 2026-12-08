@@ -20,8 +20,10 @@ widget_defaults = dict(
 extension_defaults = widget_defaults.copy()
 
 
-# Rounded pills behind groups of widgets: dark with light text, light with
-# dark text, and the accent with dark text
+# Rounded pills behind groups of widgets. The same roles for every theme:
+# accent at the two ends (launcher, clock), accent2 for layout and flake age,
+# light for the status pills, dark behind the workspaces. Text on the colored
+# and light pills is the background color, so light themes work too.
 def pill(colour):
     return {
         "decorations": [
@@ -33,6 +35,7 @@ def pill(colour):
 dark = pill(colors["ui"])
 light = pill(colors["tx"])
 accent = pill(colors["accent"])
+accent2 = pill(colors["accent2"])
 
 
 def gap():
@@ -88,14 +91,14 @@ def init_widgets():
         gap(),
 
         # Launcher
-        edge(dark),
-        icon("", dark, fg_light, fontsize=14),
+        edge(accent),
+        icon("", accent, fg_dark, fontsize=14),
         widget.TextBox(
-            text="Qtile", font=bold, fontsize=12, foreground=fg_light,
+            text="Qtile", font=bold, fontsize=12, foreground=fg_dark,
             mouse_callbacks={"Button1": lazy.spawn("rofi -show drun")},
-            **dark,
+            **accent,
         ),
-        edge(dark),
+        edge(accent),
         gap(),
 
         # System
@@ -129,10 +132,10 @@ def init_widgets():
         gap(),
 
         # Layout
-        edge(accent),
-        widget.CurrentLayoutIcon(foreground=fg_dark, scale=0.5, **accent),
-        widget.CurrentLayout(foreground=fg_dark, **accent),
-        edge(accent),
+        edge(accent2),
+        widget.CurrentLayoutIcon(foreground=fg_dark, scale=0.5, **accent2),
+        widget.CurrentLayout(foreground=fg_dark, **accent2),
+        edge(accent2),
 
         widget.Spacer(),
 
@@ -172,10 +175,10 @@ def init_widgets():
         gap(),
 
         # Days since flake.lock was updated
-        edge(accent),
-        icon("\uf021", accent, fg_dark),
-        widget.GenPollText(func=flake_age, update_interval=600, foreground=fg_dark, **accent),
-        edge(accent),
+        edge(accent2),
+        icon("\uf021", accent2, fg_dark),
+        widget.GenPollText(func=flake_age, update_interval=600, foreground=fg_dark, **accent2),
+        edge(accent2),
         gap(),
 
         # Battery and power profile; click to change it
@@ -207,12 +210,12 @@ def init_widgets():
         gap(),
 
         # Clock; click for the power menu
-        edge(dark),
+        edge(accent),
         widget.Clock(
-            format="%b %d | %I:%M %p", font=bold, fontsize=12, foreground=fg_light,
+            format="%b %d | %I:%M %p", font=bold, fontsize=12, foreground=fg_dark,
             mouse_callbacks={"Button1": lazy.spawn("wlogout")},
-            **dark,
+            **accent,
         ),
-        edge(dark),
+        edge(accent),
         gap(),
     ]

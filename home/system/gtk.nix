@@ -17,7 +17,7 @@
     enable = true;
     gtk3 = {
       extraConfig = {
-        gtk-application-prefer-dark-theme = 1;
+        gtk-application-prefer-dark-theme = if config.stylix.polarity == "dark" then 1 else 0;
       };
     };
   };
