@@ -1,5 +1,16 @@
-{ config, lib, cosmicLib, ... }:
+{
+  config,
+  osConfig,
+  lib,
+  cosmicLib,
+  ...
+}:
 let
+  # Colors and fonts come from Stylix (modules/theme.nix); the accent is the
+  # theme accent shared with GTK, the GNOME Shell and the folder icons.
+  c = config.lib.stylix.colors.withHashtag;
+  inherit (config.stylix) polarity fonts;
+
   inherit (cosmicLib.cosmic) mkRON;
 
   # cosmic-manager wants colors as 0.0-1.0 floats, so convert from hex here.
@@ -39,14 +50,13 @@ in
 {
   wayland.desktopManager.cosmic.appearance = {
     theme = {
-      mode = "dark";
+      mode = polarity;
 
-      # Flexoki dark
-      dark = {
-        accent = color "#3AA99F";
-        bg_color = colorWithAlpha "#100F0F";
-        neutral_tint = color "#1C1B1A";
-        text_tint = color "#CECDC3";
+      ${polarity} = {
+        accent = color osConfig.theme.accent;
+        bg_color = colorWithAlpha c.base00;
+        neutral_tint = color c.base01;
+        text_tint = color c.base05;
 
         active_hint = 2;
         gaps = mkRON "tuple" [
@@ -65,10 +75,13 @@ in
     };
 
     toolkit = {
-      apply_theme_global = true;
-      icon_theme = config.gtk.iconTheme.name; # from Stylix (modules/theme.nix)
-      interface_font = font "FiraCode Nerd Font";
-      monospace_font = font "FiraCode Nerd Font Mono";
+      # Off: COSMIC would replace Stylix's gtk.css (renaming it to gtk.css.bak)
+      # and write its own Qt/KDE colors. Stylix themes GTK and Qt instead, with
+      # the same colors.
+      apply_theme_global = false;
+      icon_theme = config.gtk.iconTheme.name;
+      interface_font = font fonts.sansSerif.name;
+      monospace_font = font fonts.monospace.name;
     };
   };
 }
