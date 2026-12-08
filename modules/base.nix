@@ -10,9 +10,7 @@
     veracrypt
     gparted
     eza
-    yazi
-    btop
-    bat
+    # bat, btop and yazi: home/programs/cli.nix (themed by Stylix)
     ripgrep
     dust
     rclone

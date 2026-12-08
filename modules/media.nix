@@ -19,7 +19,7 @@
           --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
       '';
     })
-    mpv
+    # mpv: home/programs/mpv.nix (themed by Stylix)
     # audacity
     gimp
     annotator
