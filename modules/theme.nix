@@ -70,7 +70,7 @@ in
 
   home-manager.sharedModules = [
     (
-      { config, ... }:
+      { config, lib, ... }:
       let
         colors = config.lib.stylix.colors;
         hex = "#${colors.${accent}}";
@@ -95,6 +95,37 @@ in
         stylix.targets.gnome.colors.override = colors.override {
           base0D = colors.${accent};
         };
+
+        # Some shell widgets (quick settings toggles, switches, sliders, OSDs)
+        # skip that and use -st-accent-color, which GNOME Shell fills in at
+        # runtime from the accent-color preset (blue, teal, ...). Copy
+        # Stylix's shell theme with those placeholders set to the exact
+        # accent, and load the copy instead.
+        xdg.dataFile."themes/Stylix-accent/gnome-shell/gnome-shell.css" =
+          lib.mkIf config.stylix.targets.gnome.enable
+            {
+              source =
+                pkgs.runCommandLocal "gnome-shell-accent.css" { }
+                  ''
+                    sed -e 's/-st-accent-fg-color/#${colors.base00}/g' \
+                        -e 's/-st-accent-color/${hex}/g' \
+                        ${config.xdg.dataFile."themes/Stylix/gnome-shell/gnome-shell.css".source} > $out
+                  '';
+              # Reload the theme if the shell is running (as Stylix does for its
+              # own copy), without failing activation when the extension hasn't
+              # been loaded yet, e.g. on the switch that first installs it.
+              onChange = ''
+                ext=user-theme@gnome-shell-extensions.gcampax.github.com
+                bin=/run/current-system/sw/bin/gnome-extensions
+                if [ -x "$bin" ]; then
+                  "$bin" disable "$ext" 2>/dev/null || true
+                  "$bin" enable "$ext" 2>/dev/null || true
+                fi
+              '';
+            };
+        dconf.settings."org/gnome/shell/extensions/user-theme".name = lib.mkIf config.stylix.targets.gnome.enable (
+          lib.mkForce "Stylix-accent"
+        );
 
         # These are themed by hand in home/desktops/qtile/theme.nix, from
         # home/desktops/qtile/colors.nix.
