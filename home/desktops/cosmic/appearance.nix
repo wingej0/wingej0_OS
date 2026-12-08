@@ -1,4 +1,4 @@
-{ lib, cosmicLib, ... }:
+{ config, lib, cosmicLib, ... }:
 let
   inherit (cosmicLib.cosmic) mkRON;
 
@@ -66,7 +66,7 @@ in
 
     toolkit = {
       apply_theme_global = true;
-      icon_theme = "Papirus-Dark-Maia";
+      icon_theme = config.gtk.iconTheme.name; # from Stylix (modules/theme.nix)
       interface_font = font "FiraCode Nerd Font";
       monospace_font = font "FiraCode Nerd Font Mono";
     };

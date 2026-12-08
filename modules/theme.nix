@@ -4,6 +4,7 @@
 # both hosts. To try another theme, change `scheme` below and rebuild:
 #   ls $(nix build --no-link --print-out-paths nixpkgs#base16-schemes)/share/themes
 {
+  config,
   inputs,
   pkgs,
   ...
@@ -11,9 +12,10 @@
 let
   scheme = "flexoki-dark";
 
-  # Which base16 slot is the desktop accent. Stylix uses base0D (blue) by
-  # default; base0C is Flexoki cyan (#3AA99F), the accent used everywhere else
-  # in this config (Qtile, rofi, dunst, COSMIC, the accent portal).
+  # Which base16 slot is the desktop accent: GTK/libadwaita, the GNOME Shell
+  # and folder icons. Stylix uses base0D (blue) by default; base0C is Flexoki
+  # cyan (#3AA99F), the accent used everywhere else in this config (Qtile,
+  # rofi, dunst, COSMIC, the accent portal).
   accent = "base0C";
 in
 {
@@ -54,12 +56,15 @@ in
     # Was background_opacity in home/programs/kitty.nix
     opacity.terminal = 0.8;
 
-    # Was gtk.iconTheme in home/system/gtk.nix. Also used by Qt and GDM.
+    # Papirus, with folders recolored to the exact accent (pkgs/papirus-accent.nix),
+    # so they follow the scheme. Replaces papirus-maia-icon-theme.
     icons = {
       enable = true;
-      package = pkgs.papirus-maia-icon-theme;
-      dark = "Papirus-Dark-Maia";
-      light = "Papirus-Maia";
+      package = pkgs.callPackage ../pkgs/papirus-accent.nix {
+        accent = config.lib.stylix.colors.withHashtag.${accent};
+      };
+      dark = "Papirus-Dark";
+      light = "Papirus-Light";
     };
   };
 
