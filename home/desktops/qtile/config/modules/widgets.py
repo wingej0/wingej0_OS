@@ -20,8 +20,8 @@ widget_defaults = dict(
 extension_defaults = widget_defaults.copy()
 
 
-# Rounded pills behind groups of widgets: accent with light text, light with
-# dark text, and a dark accent
+# Rounded pills behind groups of widgets: dark with light text, light with
+# dark text, and the accent with dark text
 def pill(colour):
     return {
         "decorations": [
@@ -30,9 +30,9 @@ def pill(colour):
     }
 
 
-dark = pill(colors["accent_dark"])
+dark = pill(colors["ui"])
 light = pill(colors["tx"])
-accent = pill(colors["ui2"])
+accent = pill(colors["accent"])
 
 
 def gap():
@@ -108,7 +108,7 @@ def init_widgets():
         divider(light),
         icon("", light, fg_dark),
         widget.ThermalSensor(tag_sensor="Package id 0", foreground=fg_dark,
-                             foreground_alert=colors["red_dark"], **light),
+                             foreground_alert=colors["red"], **light),
         edge(light),
         gap(),
 
@@ -130,8 +130,8 @@ def init_widgets():
 
         # Layout
         edge(accent),
-        widget.CurrentLayoutIcon(foreground=fg_light, scale=0.5, **accent),
-        widget.CurrentLayout(foreground=fg_light, **accent),
+        widget.CurrentLayoutIcon(foreground=fg_dark, scale=0.5, **accent),
+        widget.CurrentLayout(foreground=fg_dark, **accent),
         edge(accent),
 
         widget.Spacer(),
@@ -150,8 +150,8 @@ def init_widgets():
             highlight_color=["#00000000", "#00000000"],
             this_current_screen_border=colors["accent"],
             this_screen_border=colors["tx2"],
-            other_current_screen_border=colors["accent_dark"],
-            other_screen_border=colors["ui3"],
+            other_current_screen_border=colors["tx"],
+            other_screen_border=colors["tx3"],
             urgent_method="line",
             urgent_border=colors["red"],
             use_mouse_wheel=False,
@@ -173,8 +173,8 @@ def init_widgets():
 
         # Days since flake.lock was updated
         edge(accent),
-        icon("\uf021", accent, fg_light),
-        widget.GenPollText(func=flake_age, update_interval=600, foreground=fg_light, **accent),
+        icon("\uf021", accent, fg_dark),
+        widget.GenPollText(func=flake_age, update_interval=600, foreground=fg_dark, **accent),
         edge(accent),
         gap(),
 

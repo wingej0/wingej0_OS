@@ -205,12 +205,10 @@ dunst, swaylock and wlogout, and also writes it to
 `~/.config/qtile-theme/colors.json`, which `config/modules/colors.py` loads
 for the bar and window borders. There's nothing to keep in sync by hand.
 
-Names: `bg`, `bg2`, `ui`…`ui3` are the base tones from darkest to lightest;
-`tx3`, `tx2`, `tx` are text from dimmest to brightest; `accent` is the desktop
-accent; the eight hues (`red`, `cyan`, …) come with a darker `*_dark` shade.
-base16 has one tone per hue, so `ui2`/`ui3` are mixed between `base02` and
-`base03`, and each `*_dark` is its colour pulled 30% toward the background.
-With `flexoki-dark` the base tones are Flexoki's own.
+Names map straight onto the scheme: `bg`, `bg2`, `ui` are `base00`–`base02`;
+`tx3`, `tx2`, `tx` are `base03`–`base05` (text from dimmest to brightest);
+`accent` is the desktop accent; `red`, `orange`, `yellow`, `green`, `cyan`,
+`blue`, `purple`, `magenta` are `base08`–`base0F`.
 
 ### `home/desktops/qtile/scripts.nix`
 
@@ -252,7 +250,7 @@ wallpaper, kept updated by `wallpaper.py`).
 - **`rofiCommon`**: rofi styling shared by both rofi themes. Translucent dark
   window (`bg2` with `E6` alpha, about 90% opaque) with an accent border and
   rounded corners, translucent input bar and buttons (`ui` at `99`, 60%),
-  selected entry in `accent_dark`. Being a Nix string, it's simply concatenated
+  selected entry in the accent with dark text. Being a Nix string, it's simply concatenated
   in front of each theme.
 - **`dconf.settings."org/gnome/desktop/interface"`**: `color-scheme =
   "prefer-dark"` is what libadwaita/GTK4 apps and browsers read (through the
@@ -363,7 +361,7 @@ Adds a hidden `ScratchPad` group with four drop-down windows that slide in at
 
 ### `modules/layouts.py`
 
-`layout_theme` is shared by all layouts: 8px gaps, 4px borders, `accent_dark`
+`layout_theme` is shared by all layouts: 8px gaps, 4px borders, `accent`
 for the focused window and the background colour for the rest. The four
 layouts, cycled with Super+Tab: **MonadTall** (one big window left, a stack
 on the right), **MonadWide** (the same, rotated), **Max** (one window at a
@@ -431,9 +429,9 @@ decoration share one pill.
 
 Helpers at the top:
 
-- `pill(colour)` returns the decoration settings; `dark` (accent_dark), `light`
-  (pale text colour, used with dark text on it) and `accent` (ui2) are the three
-  pill styles.
+- `pill(colour)` returns the decoration settings; `dark` (`ui`, with light text), `light`
+  (pale text colour, used with dark text on it) and `accent` (the accent, with
+  dark text) are the three pill styles.
 - `gap()` is space between pills; `edge(style)` is padding inside a pill's
   ends; `divider(style)` is a thin separator inside a pill.
 - `icon(glyph, style, fg, fontsize)` is a Font Awesome glyph in a `TextBox`.
@@ -452,7 +450,7 @@ Helpers at the top:
 4. **Layout**: the current layout's icon and name.
 5. *(spacer)*
 6. **Groups**: the group glyphs, centred. A line under a glyph shows where it's
-   displayed: the accent on the focused monitor, the dark accent on other monitors.
+   displayed: the accent on the focused monitor, the text colour on other monitors.
    Grey glyphs are empty groups; red means urgent.
 7. *(spacer)*
 8. **Now playing** (MPRIS): title and artist from any media player, scrolling.

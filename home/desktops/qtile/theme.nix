@@ -8,7 +8,6 @@
 let
   # From the Stylix scheme; see colors.nix
   c = import ./colors.nix {
-    inherit lib;
     colors = config.lib.stylix.colors;
     inherit (osConfig.theme) accent;
   };
@@ -26,7 +25,7 @@ let
 
     window {
       border: 3px;
-      border-color: ${c.accent_dark};
+      border-color: ${c.accent};
       border-radius: 10px;
       background-color: ${c.bg2}E6;
       transparency: "real";
@@ -70,7 +69,8 @@ let
 
     element selected.normal,
     element selected.active {
-      background-color: ${c.accent_dark};
+      background-color: ${c.accent};
+      text-color: ${c.bg};
     }
 
     element normal.urgent,
@@ -172,7 +172,8 @@ in
     }
 
     button selected {
-      background-color: ${c.accent_dark};
+      background-color: ${c.accent};
+      text-color: ${c.bg};
     }
 
     listview {
@@ -237,7 +238,7 @@ in
       horizontal_padding = 8;
       text_icon_padding = 8;
       frame_width = 3;
-      frame_color = c.accent_dark;
+      frame_color = c.accent;
       corner_radius = 10;
       gap_size = 0;
       sort = true;
@@ -272,7 +273,7 @@ in
     urgency_low = {
       background = "${c.bg2}E6";
       foreground = c.tx2;
-      frame_color = c.ui3;
+      frame_color = c.tx3;
       timeout = 6;
     };
 
@@ -317,7 +318,7 @@ in
       inside-ver-color = "${hex c.bg2}D9";
       inside-wrong-color = "${hex c.bg2}D9";
       inside-caps-lock-color = "${hex c.bg2}D9";
-      ring-color = hex c.accent_dark;
+      ring-color = hex c.accent;
       ring-clear-color = hex c.yellow;
       ring-ver-color = hex c.blue;
       ring-wrong-color = hex c.red;
@@ -412,7 +413,7 @@ in
           color: ${c.tx};
           font-size: 20px;
           margin: 10px;
-          border: 3px solid ${c.ui3};
+          border: 3px solid ${c.tx3};
           border-radius: 20px;
           background-color: alpha(${c.bg2}, 0.85);
           background-repeat: no-repeat;
@@ -425,7 +426,7 @@ in
         button:active,
         button:hover {
           color: ${c.accent};
-          border-color: ${c.accent_dark};
+          border-color: ${c.accent};
           background-color: alpha(${c.ui}, 0.9);
         }
       ''
