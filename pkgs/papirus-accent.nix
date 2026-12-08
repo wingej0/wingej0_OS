@@ -32,6 +32,8 @@ runCommandLocal "papirus-icon-theme-${hex}" { } ''
   # symlinks back as they were, so folder.svg -> folder-teal.svg and
   # Papirus-Dark/48x48 -> ../Papirus/48x48 resolve inside this package.
   cp -rs $src/. $dst/
+  # cp copies the store's read-only directory modes; make them writable
+  find $dst -type d -exec chmod u+w {} +
   (cd $src && find . -type l -print0) | (cd $dst && xargs -0 rm -f)
   (cd $src && find . -type l -print0 | xargs -0 cp -P --parents -t $dst)
 
