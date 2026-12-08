@@ -11,7 +11,7 @@
   ...
 }:
 let
-  scheme = "flexoki-dark";
+  scheme = "gruvbox-dark-medium";
 
   # Which base16 slot is the desktop accent: GTK/libadwaita, the GNOME Shell
   # and folder icons. Stylix uses base0D (blue) by default; base0C is Flexoki
