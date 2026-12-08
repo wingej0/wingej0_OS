@@ -147,6 +147,14 @@ in
             lib.mkForce "Stylix-accent"
           );
 
+          # COSMIC's "apply theme to other toolkits" leaves gtk.css as a symlink
+          # to its own stylesheet, and Home Manager won't back up a symlink it
+          # doesn't own, so replace it outright.
+          xdg.configFile = lib.mkIf config.stylix.targets.gtk.enable {
+            "gtk-3.0/gtk.css".force = true;
+            "gtk-4.0/gtk.css".force = true;
+          };
+
           # These are themed by hand in home/desktops/qtile/theme.nix, from
           # home/desktops/qtile/colors.nix.
           stylix.targets = {
