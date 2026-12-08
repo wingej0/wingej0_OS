@@ -1,4 +1,10 @@
 { config, pkgs, ... }:
+let
+  # Named colors (black, cyan, yellow, ...) are the terminal's palette, which
+  # Stylix sets in kitty. The two git ahead/behind colors aren't terminal
+  # colors, so they come from the scheme directly (modules/theme.nix).
+  c = config.lib.stylix.colors.withHashtag;
+in
 {
   programs.oh-my-posh = {
     enable = true;
@@ -62,8 +68,8 @@
               background_templates = [
                 "{{ if or (.Working.Changed) (.Staging.Changed) }}yellow{{ end }}"
                 "{{ if and (gt .Ahead 0) (gt .Behind 0) }}red{{ end }}"
-                "{{ if gt .Ahead 0 }}#49416D{{ end }}"
-                "{{ if gt .Behind 0 }}#7A306C{{ end }}"
+                "{{ if gt .Ahead 0 }}${c.base0E}{{ end }}"
+                "{{ if gt .Behind 0 }}${c.base0F}{{ end }}"
               ];
               properties = {
                 branch_max_length = 25;
