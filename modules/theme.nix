@@ -13,7 +13,7 @@
   ...
 }:
 let
-  scheme = "kanagawa";
+  scheme = "gruvbox-dark-medium";
 
   # Each theme's light/dark polarity and its signature colors, as base16
   # slots. The slots don't mean the same hue in every scheme (in Rose Pine

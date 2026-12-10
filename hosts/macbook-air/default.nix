@@ -4,6 +4,9 @@
     inputs.nixos-hardware.nixosModules.apple-t2
     ./configuration.nix
     ./firmware.nix
+    ./boot-menu.nix
+    ./accounts.nix
+    ./kids.nix
     ../../modules/system.nix
     ../../modules/base.nix
     ../../modules/ai.nix

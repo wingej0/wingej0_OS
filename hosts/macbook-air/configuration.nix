@@ -2,17 +2,23 @@
 { hostname, pkgs, ... }:
 {
   imports = [
-    # Replace with the file nixos-generate-config writes on install day.
     ./hardware-configuration.nix
   ];
 
   networking.hostName = hostname;
 
-  # Linux has its own 1 GB EFI partition (Apple's ~300 MB one is left alone).
-  # Don't write to Mac NVRAM; pick the OS with Option at power-on
-  # (Control+click an entry to make it the default).
   boot.loader.efi.canTouchEfiVariables = false;
-  boot.loader.systemd-boot.configurationLimit = 5;
+
+  # GRUB instead of systemd-boot, which can't enlarge its text on the Retina
+  # screen. Older generations go in a submenu. Looks: boot-menu.nix.
+  boot.loader.systemd-boot.enable = false;
+  boot.loader.grub = {
+    enable = true;
+    device = "nodev";
+    efiSupport = true;
+    efiInstallAsRemovable = true; # EFI/BOOT/BOOTX64.EFI, where the Mac looks
+    configurationLimit = 5;
+  };
 
   # Wi-Fi (BCM4377, "fiji"): with offloading on, the chip stops answering as soon
   # as NetworkManager scans ("Timeout on response for query command").
@@ -39,7 +45,6 @@
 
   # Lets the Darter Pro deploy here:
   #   nixos-rebuild switch --flake .#macbook-air --target-host wingej0@macbook-air.local --sudo --ask-sudo-password
-  # (full install steps: install-macbook-air.md)
   services.openssh.enable = true;
   # Accept store paths copied in by wingej0 (unsigned builds from the Darter Pro).
   nix.settings.trusted-users = [ "root" "wingej0" ];

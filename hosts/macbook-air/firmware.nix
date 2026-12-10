@@ -1,7 +1,5 @@
 # Apple's Wi-Fi/Bluetooth firmware (brcm), kept in a private repo because the
 # blobs are Apple's and this repo is public.
-#
-# On install day: see install-macbook-air.md, step 4.2.
 { inputs, pkgs, ... }:
 {
   hardware.firmware = [
