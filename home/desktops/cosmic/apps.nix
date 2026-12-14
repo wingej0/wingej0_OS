@@ -16,7 +16,7 @@ in
         list = 100;
         grid = 100;
       };
-      show_hidden = true;
+      show_hidden = false;
       single_click = false;
       view = mkRON "enum" "List";
     };

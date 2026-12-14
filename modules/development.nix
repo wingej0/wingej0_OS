@@ -4,6 +4,6 @@
     zed-editor-fhs
     vscode-fhs
     insomnia
-    dbeaver-bin
+    (pkgs.dbeaver-bin.override { openjdk21 = pkgs.jdk25; })
   ];
 }

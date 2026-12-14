@@ -35,6 +35,13 @@ in
       };
     };
 
+    # Drop shadows on tiled windows too (COSMIC's default is floating only)
+    appearance_settings = {
+      clip_floating_windows = true;
+      clip_tiled_windows = true;
+      shadow_tiled_windows = true;
+    };
+
     keyboard_config.numlock_state = enum "BootOn";
 
     xkb_config = {

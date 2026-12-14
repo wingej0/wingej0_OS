@@ -15,25 +15,25 @@ let
 in
 {
   # Only the identity of each panel and what differs from COSMIC's defaults is
-  # declared. autohide is left out: cosmic-manager's option uses the old
-  # struct schema, and the default (Never) is what's wanted anyway.
+  # declared. autohide is set separately below: cosmic-manager's option still
+  # uses the old struct schema, so it can't express COSMIC's current enum.
   wayland.desktopManager.cosmic.panels = [
     {
       name = "Panel";
       anchor = enum "Top";
+      anchor_gap = true;
+      expand_to_edges = true;
       size = enum "XS";
-      margin = 0;
+      margin = 4;
       opacity = 0.7;
       plugins_wings =
         wings
           [
-            "dev.cappsy.CosmicExtAppletLogoMenu"
             "com.system76.CosmicAppletWorkspaces"
           ]
           [
             "com.system76.CosmicAppletStatusArea"
             "io.github.cosmic_utils.cosmic-ext-applet-clipboard-manager"
-            "dev.dominiccgeh.CosmicAppletEmojiSelector"
             "net.tropicbliss.CosmicExtAppletCaffeine"
             "com.system76.CosmicAppletTiling"
             "com.system76.CosmicAppletAudio"
@@ -51,26 +51,26 @@ in
     {
       name = "Dock";
       anchor = enum "Left";
-      anchor_gap = false;
-      expand_to_edges = true;
-      size = enum "S";
-      margin = 0;
+      anchor_gap = true;
+      expand_to_edges = false;
+      exclusive_zone = false;
+      size = enum "XS";
+      margin = 4;
       padding = 0;
       border_radius = 0;
       opacity = 0.7;
-      plugins_wings =
-        wings
-          [
-            "com.system76.CosmicAppList"
-            "com.system76.CosmicAppletMinimize"
-          ]
-          [
-            "com.system76.CosmicPanelWorkspacesButton"
-            "com.system76.CosmicPanelAppButton"
-          ];
-      plugins_center = plugins [ ];
+      plugins_wings = wings [ ] [ ];
+      plugins_center = plugins [
+        "com.system76.CosmicAppList"
+        "com.system76.CosmicAppletMinimize"
+      ];
     }
   ];
+
+  # Dock hides when a window overlaps it. mkForce overrides the null that the
+  # panels option above passes for autohide.
+  wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel.Dock".entries.autohide =
+    lib.mkForce (enum "OnOverlap");
 
   # cosmic-panel reloads its own config; the forced restart only adds flicker.
   home.activation.restartCosmicPanel = lib.mkForce "";

@@ -15,5 +15,6 @@
     dust
     rclone
     popsicle
+    file-roller
   ];
 }
