@@ -79,7 +79,7 @@
       nixosConfigurations = {
         darter-pro = mkHost {
           hostname = "darter-pro";
-          desktop = "cosmic";
+          desktop = "qtile";
         };
         macbook-air = mkHost {
           hostname = "macbook-air";
