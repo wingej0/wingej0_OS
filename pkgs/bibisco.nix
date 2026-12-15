@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  requireFile,
   dpkg,
   autoPatchelfHook,
   makeWrapper,
@@ -40,9 +40,21 @@ stdenv.mkDerivation rec {
   pname = "bibisco";
   version = "5.1.3";
 
-  src = fetchurl {
-    url = "https://storage.googleapis.com/bibisco-releases/${version}/bibisco-linux-amd64-${version}.deb";
+  # The public release bucket now returns 403, so the .deb has to be
+  # downloaded from a Bibisco account and added to the store by hand.
+  # A copy is kept in ~/Projects/flats.
+  src = requireFile rec {
+    name = "bibisco-linux-amd64-${version}.deb";
     sha256 = "1qybn84kq5ls8wv16h53ngx6ddvns1v1hxwfsvm5y4ns5mbyxkih";
+    message = ''
+      The bibisco ${version} .deb is not in the Nix store. Add it with:
+
+        cd ~/Projects/flats
+        nix-store --add-fixed sha256 ${name}
+
+      If you don't have the file, download the Linux .deb (${version})
+      from your Bibisco account and save it there first.
+    '';
   };
 
   nativeBuildInputs = [
