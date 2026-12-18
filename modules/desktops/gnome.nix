@@ -46,6 +46,7 @@ in
     blur-my-shell # recolored, see above
     gnomeExtensions.caffeine
     gnomeExtensions.clipboard-indicator
+    gnomeExtensions.coverflow-alt-tab
     gnomeExtensions.alphabetical-app-grid
     gnomeExtensions.tiling-assistant
   ];

@@ -34,6 +34,7 @@
         "blur-my-shell@aunetx"
         "caffeine@patapon.info"
         "clipboard-indicator@tudmotu.com"
+        "CoverflowAltTab@palatis.blogspot.com"
         "dash-to-dock@micxgx.gmail.com"
         "tiling-assistant@leleat-on-github"
         # Loads the Stylix shell theme. Listed here so rebuilding doesn't
